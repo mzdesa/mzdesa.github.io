@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% include base_path %}
+{% comment %}
+  Everything in about.md before a "<!-- sections -->" line is the abstract;
+  anything after it is rendered as numbered sections below.
+{% endcomment %}
+{% assign parts = content | split: "<!-- sections -->" %}
+<header class="titlepage">
+  <h1 class="title">{{ page.title | default: site.author.name }}</h1>
+  {% if page.subtitle %}<p class="author">{{ page.subtitle }}</p>{% endif %}
+  {% if page.affiliation %}<p class="author">{{ page.affiliation }}</p>{% endif %}
+</header>
+
+<div class="abstract">
+  {% if site.author.avatar %}
+  <img class="portrait" src="{{ site.author.avatar | prepend: '/images/' | prepend: base_path }}" alt="Photo of {{ site.author.name }}">
+  {% endif %}
+  <div class="body">
+    {{ parts[0] }}
+  </div>
+  {% if page.keywords %}
+  <p class="keywords"><span class="label">Key words.</span> {{ page.keywords | join: ", " }}</p>
+  {% endif %}
+  {% if page.links %}
+  <p class="keywords"><span class="label">Links.</span>
+    {% for l in page.links %}<a href="{% if l.url contains '://' or l.url contains 'mailto:' %}{{ l.url }}{% else %}{{ l.url | prepend: base_path }}{% endif %}">{{ l.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+  </p>
+  {% endif %}
+</div>
+
+{% if parts.size > 1 %}
+<div class="content">
+  {{ parts[1] }}
+</div>
+{% endif %}

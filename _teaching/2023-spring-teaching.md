@@ -12,10 +12,5 @@ I was a TA in the two-semester undergraduate & masters robotics course at UC Ber
 
 I was fortunate to receive the UC Berkeley Outstanding GSI award for my work on these courses.
 
-[Discussion recordings for part A](https://www.youtube.com/playlist?list=PLU2v_5UVjn7c-jrBiwgqGqW6vDAw0TARN)
-
-[Lecture notes for part A](https://ucb-ee106.github.io/ee106a_jupyterbook/intro.html)
-
-[Discussion recordings for part B](https://www.youtube.com/playlist?list=PLU2v_5UVjn7dQRsw4Ld4ycMXk4AxsQP2V)
-
-[Lecture notes for part B](https://drive.google.com/file/d/1uzjuJoI9FDZhqb9qeefpOhM-Egl7NNdm/view?usp=sharing)
+[Discussion recordings for part A](https://www.youtube.com/playlist?list=PLU2v_5UVjn7c-jrBiwgqGqW6vDAw0TARN) / [Lecture notes for part A](https://ucb-ee106.github.io/ee106a_jupyterbook/intro.html) / [Discussion recordings for part B](https://www.youtube.com/playlist?list=PLU2v_5UVjn7dQRsw4Ld4ycMXk4AxsQP2V) / [Lecture notes for part B](https://drive.google.com/file/d/1uzjuJoI9FDZhqb9qeefpOhM-Egl7NNdm/view?usp=sharing)
+{: .links}

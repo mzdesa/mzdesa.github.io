@@ -13,3 +13,4 @@ I was a TA for the electronics course required for undergraduate mechanical engi
 This was the first time I was a TA for a course, and I found that I thoroughly enjoyed the process.
 
 [Lecture notes](https://drive.google.com/file/d/1Dxl6uIBjnGM6zhWTl5uohan3CJ7tuxJk/view?usp=sharing)
+{: .links}

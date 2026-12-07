@@ -1,31 +1,52 @@
----
-layout: compress
----
-
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+{% include base_path %}<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
   <head>
-    {% include head.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // Apply a saved light/dark choice before first paint (no flash).
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    {% include seo.html %}
+    <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+    <link rel="preload" href="{{ base_path }}/assets/fonts/cmu/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ base_path }}/assets/fonts/cmu/cmu-sans-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/latex.css">
     {% include head/custom.html %}
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] },
+        chtml: { matchFontHeight: false }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" id="MathJax-script"></script>
   </head>
 
   <body>
+    <div class="sheet">
+      <header class="running-head">
+        <a class="rh-name" href="{{ base_path }}/">{{ site.author.name | default: site.title }}</a>
+        <nav aria-label="Main">
+          {% for link in site.data.navigation.main %}
+            {% if link.url contains '://' %}{% assign href = link.url %}{% else %}{% assign href = link.url | prepend: base_path %}{% endif %}
+            <a href="{{ href }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+          <button type="button" class="theme-toggle" hidden>Dark</button>
+        </nav>
+      </header>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+      <main>
+        {{ content }}
+      </main>
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
+      <footer class="colophon">
+        &copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Last updated {{ site.time | date: "%B %-d, %Y" }}
       </footer>
     </div>
 
-    {% include scripts.html %}
-
+    <script defer src="{{ base_path }}/assets/js/latex.js"></script>
   </body>
 </html>

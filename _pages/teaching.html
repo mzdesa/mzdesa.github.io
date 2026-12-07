@@ -2,11 +2,12 @@
 layout: archive
 title: "Teaching"
 permalink: /teaching/
-author_profile: true
 ---
 
 {% include base_path %}
 
 {% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<h1 id="{{ post.title | slugify }}"><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h1>
+<p class="course-meta">{{ post.type }}{% if post.venue %}, {{ post.venue }}{% endif %}, {{ post.date | date: "%Y" }}</p>
+{{ post.content }}
 {% endfor %}

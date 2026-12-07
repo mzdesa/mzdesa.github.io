@@ -1,0 +1,315 @@
+/* ==========================================================================
+   SIAM-style LaTeX theme
+   Mirrors the siamonline document class used in my notes:
+     - body in Computer Modern Roman, headings & labels in Computer Modern Sans
+     - headings, labels and links in SIAM blue (CMYK 0.98/0.13/0/0.43 = #07608f)
+     - numbered sections ("1.", "1.1.", "1.1.1."), centered top-level sections
+   Fonts: CMU (Computer Modern Unicode), SIL OFL, self-hosted in /assets/fonts/cmu.
+   ========================================================================== */
+
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cmu/cmu-serif-500-roman.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/cmu/cmu-serif-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/cmu/cmu-serif-700-roman.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("../fonts/cmu/cmu-serif-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "CMU Sans Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cmu/cmu-sans-serif-500-roman.woff2") format("woff2"); }
+@font-face { font-family: "CMU Sans Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/cmu/cmu-sans-serif-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "CMU Sans Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/cmu/cmu-sans-serif-700-roman.woff2") format("woff2"); }
+@font-face { font-family: "CMU Typewriter Text"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cmu/cmu-typewriter-text-500-roman.woff2") format("woff2"); }
+
+:root {
+  --siam: #07608f;
+  --text: #111;
+  --muted: #555;
+  --bg: #fff;
+  --rule: #d8d8d8;
+  --code-bg: #f5f5f3;
+  --serif: "CMU Serif", "Latin Modern Roman", "Computer Modern", Georgia, serif;
+  --sans: "CMU Sans Serif", "Latin Modern Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "CMU Typewriter Text", "Latin Modern Mono", ui-monospace, monospace;
+  --measure: 40rem;
+  color-scheme: light;
+}
+
+/* Dark palette: follows the system setting unless the header toggle has set
+   data-theme="light" or data-theme="dark" on <html> (see assets/js/latex.js). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --siam: #62b2e0;
+    --text: #e6e6e6;
+    --muted: #a6a6a6;
+    --bg: #15171a;
+    --rule: #34383d;
+    --code-bg: #1e2125;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --siam: #62b2e0;
+  --text: #e6e6e6;
+  --muted: #a6a6a6;
+  --bg: #15171a;
+  --rule: #34383d;
+  --code-bg: #1e2125;
+  color-scheme: dark;
+}
+
+/* ---------- Page ---------- */
+
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+@media (max-width: 600px) { html { font-size: 17px; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.5;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.sheet {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+::selection { background: color-mix(in srgb, var(--siam) 22%, transparent); }
+
+a { color: var(--siam); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Running head (site navigation) ---------- */
+
+.running-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 1.4rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+.running-head .rh-name { color: var(--text); }
+.running-head nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.running-head nav a[aria-current="page"] { color: var(--text); }
+.theme-toggle {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--siam); text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* ---------- Title block ---------- */
+
+.titlepage { text-align: center; margin: 3.2rem 0 2rem; }
+.titlepage .title {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  color: var(--siam);
+}
+.titlepage .author {
+  margin: 0.85rem 0 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--siam);
+}
+.titlepage .author + .author { margin-top: 0.2rem; font-size: 0.85rem; }
+
+/* ---------- Abstract & key words (home page) ---------- */
+
+.abstract { margin: 0 2.25rem; font-size: 0.92rem; }
+.abstract::after { content: ""; display: block; clear: both; }
+.abstract .body > p:first-child::before {
+  content: "Abstract. ";
+  font-family: var(--sans);
+  color: var(--siam);
+}
+.abstract .keywords { margin-top: 0.8rem; text-indent: 0; }
+.label { font-family: var(--sans); color: var(--siam); }
+
+.portrait {
+  float: right;
+  width: 8.5rem;
+  margin: 0.25rem 0 0.6rem 1.25rem;
+  border-radius: 2px;
+}
+@media (max-width: 600px) {
+  .abstract { margin: 0; }
+  .portrait { float: none; display: block; margin: 0 auto 1.2rem; width: 8rem; }
+}
+
+/* ---------- Body text ---------- */
+
+p { margin: 0; }
+p + p { text-indent: 1.5em; }
+
+@media (min-width: 640px) {
+  .content, .abstract { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .content li { text-align: left; }  /* short list lines justify badly */
+}
+
+/* a line of links, e.g. "[Course Website](...) / [Lectures](...)" + "{: .links}" in Markdown */
+.content p.links { text-indent: 0; margin-top: 0.6rem; text-align: left; }
+
+ul, ol { margin: 0.5rem 0; padding-left: 1.6em; }
+li { margin: 0.2rem 0; }
+li > ul, li > ol { margin: 0.15rem 0; }
+.content > ul, .content > ol { margin: 0.6rem 0; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+blockquote { margin: 0.8rem 2em; font-size: 0.95rem; }
+
+code, kbd, pre { font-family: var(--mono); font-size: 0.95em; }
+pre {
+  background: var(--code-bg);
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  line-height: 1.35;
+  text-align: left;
+}
+
+table { border-collapse: collapse; margin: 1rem auto; font-size: 0.92rem; }
+th, td { padding: 0.25rem 0.7rem; text-align: left; }
+thead { border-top: 1.5px solid var(--text); border-bottom: 1px solid var(--text); }
+tbody { border-bottom: 1.5px solid var(--text); }
+
+/* MathJax: keep wide displays from breaking the layout on phones */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+/* ---------- Sectioning (numbered like the article class) ---------- */
+
+.content { counter-reset: section; }
+.content h1 { counter-reset: subsection; counter-increment: section; }
+.content h2 { counter-reset: subsubsection; counter-increment: subsection; }
+.content h3 { counter-increment: subsubsection; }
+
+.content h1, .content h2, .content h3, .content h4 {
+  font-family: var(--sans);
+  color: var(--siam);
+  line-height: 1.3;
+  text-align: left;
+  hyphens: manual;
+}
+.content h1 {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 2.3rem 0 0.9rem;
+}
+.content h2 { font-size: 1rem; font-weight: 700; margin: 1.7rem 0 0.4rem; }
+.content h3 { font-size: 0.95rem; font-weight: 400; font-style: italic; margin: 1.4rem 0 0.35rem; }
+.content h4 { font-size: 0.95rem; font-weight: 700; margin: 1.2rem 0 0.3rem; }
+
+.content h1::before { content: counter(section) ". "; }
+.content h2::before { content: counter(section) "." counter(subsection) ". "; }
+.content h3::before { content: counter(section) "." counter(subsection) "." counter(subsubsection) ". "; font-weight: 700; font-style: normal; }
+.content h2::after, .content h3::after { content: "."; }
+
+/* opt out: `numbered: false` in front matter, or class="unnumbered" on a heading */
+.content.unnumbered h1::before, .content.unnumbered h2::before, .content.unnumbered h3::before,
+.content .unnumbered::before, .content .unnumbered::after { content: none; }
+
+.content h1 a, .content h2 a, .content h3 a { color: inherit; }
+.content :is(h1, h2, h3, h4) + p { text-indent: 0; }
+
+/* ---------- Theorem-like environments ----------
+   <div class="env" data-env="Definition" data-title="Optional name" markdown="1"> ... </div>
+   Labels and numbering are added by assets/js/latex.js. */
+
+.env { margin: 1rem 0; }
+.env-label { font-family: var(--sans); color: var(--siam); }
+.env-label .env-name { font-weight: 700; }
+.env-theorem > p, .env-theorem > ul, .env-theorem > ol { font-style: italic; }
+.env-theorem .env-label { font-style: normal; }
+.env-proof .env-label { font-style: italic; }
+.env-proof > :last-child::after {
+  content: "";
+  float: right;
+  width: 0.55em;
+  height: 0.55em;
+  margin-top: 0.45em;
+  background: var(--siam);
+}
+
+/* ---------- Course listing (teaching page) ---------- */
+
+.course-meta {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: -0.45rem 0 0.9rem;
+}
+.course-meta + p { text-indent: 0; }
+
+/* ---------- Bibliography ---------- */
+
+.references-title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+ol.bibliography {
+  list-style: none;
+  counter-reset: bib;
+  padding-left: 2.4em;
+  font-size: 0.92rem;
+  text-align: left;
+}
+ol.bibliography > li { counter-increment: bib; position: relative; margin: 0.35rem 0; }
+ol.bibliography > li::before {
+  content: "[" counter(bib) "]";
+  position: absolute;
+  left: -2.4em;
+  width: 2em;
+  text-align: right;
+}
+
+/* ---------- Single-item pages (publication, teaching, talk) ---------- */
+
+.citation {
+  margin-top: 1.6rem;
+  font-size: 0.92rem;
+  text-indent: 0;
+}
+
+/* ---------- Legacy academicpages archive markup (tags, years, talks) ---------- */
+
+.content .archive__item-title { font-size: 1rem; margin: 1.3rem 0 0.2rem; }
+.content .archive__item-title::before, .content .archive__item-title::after { content: none; }
+.archive__item-excerpt, .page__meta { margin: 0; text-indent: 0; }
+.page__meta { font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  margin: 4.5rem 0 2rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media print {
+  .running-head nav { display: none; }
+  a { color: inherit; }
+}

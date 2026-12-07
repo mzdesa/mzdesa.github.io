@@ -2,35 +2,28 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: true
+# Set to true to list the entries in _publications/ as a numbered bibliography.
+# (The files there are still the template placeholders, so this is off for now.)
+show_publications: false
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-<!-- {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
+{% if site.author.googlescholar %}
+<p>You can find my articles on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</p>
+{% endif %}
+
+{% if page.show_publications %}
+<h1 class="references-title unnumbered">References</h1>
+<ol class="bibliography">
   {% for post in site.publications reversed %}
-    {% include archive-single.html %}
+  <li id="{{ post.slug }}">
+    {% if post.authors %}{{ post.authors }}. {% endif %}<a href="{{ base_path }}{{ post.url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>.
+    {% if post.venue %}<i>{{ post.venue }}</i>, {% endif %}{{ post.date | date: "%Y" }}.
+    {% if post.paperurl %}[<a href="{{ post.paperurl }}">paper</a>]{% endif %}
+    {% if post.slidesurl %}[<a href="{{ post.slidesurl }}">slides</a>]{% endif %}
+    {% if post.bibtexurl %}[<a href="{{ post.bibtexurl }}">bib</a>]{% endif %}
+  </li>
   {% endfor %}
-{% endif %} -->
-
-
-
+</ol>
+{% endif %}
